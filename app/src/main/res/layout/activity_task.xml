@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ffffff">
+
+    <!-- Control Buttons for Researcher (Top corners, hidden) -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/pauseButton"
+        android:layout_width="120dp"
+        android:layout_height="40dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:layout_margin="8dp"
+        android:text="Pausa"
+        android:textSize="12sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/hidden_button"
+        android:backgroundTint="@null"
+        android:visibility="gone"
+        style="@style/Widget.AppCompat.Button.Borderless" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/stopButton"
+        android:layout_width="120dp"
+        android:layout_height="40dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="8dp"
+        android:text="Parar"
+        android:textSize="12sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/hidden_button"
+        android:backgroundTint="@null"
+        android:visibility="gone"
+        style="@style/Widget.AppCompat.Button.Borderless" />
+
+    <!-- Asterisk for top cue -->
+    <TextView
+        android:id="@+id/topAsterisk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_above="@+id/fixationCross"
+        android:layout_marginBottom="40dp"
+        android:text="*"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        android:visibility="gone" />
+
+    <!-- Asterisk for bottom cue -->
+    <TextView
+        android:id="@+id/bottomAsterisk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@+id/fixationCross"
+        android:layout_marginTop="40dp"
+        android:text="*"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        android:visibility="gone" />
+
+    <!-- Central asterisk (replaces fixation cross for central cue) -->
+    <TextView
+        android:id="@+id/centralAsterisk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text="*"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        android:visibility="gone" />
+
+    <!-- Contenedor principal para los estímulos Flanker ARRIBA -->
+    <LinearLayout
+        android:id="@+id/flankerContainerTop"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_above="@+id/fixationCross"
+        android:layout_marginBottom="20dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <!-- Flanker 1 (extremo izquierdo) -->
+        <ImageView
+            android:id="@+id/flanker1Top"
+            android:layout_width="80dp"
+            android:layout_height="60dp"
+            android:layout_margin="4dp"
+            android:visibility="gone" />
+
+        <!-- Flanker 2 -->
+        <ImageView
+            android:id="@+id/flanker2Top"
+            android:layout_width="80dp"
+            android:layout_height="60dp"
+            android:layout_margin="4dp"
+            android:visibility="gone" />
+
+        <!-- Target (Pez central) -->
+        <ImageView
+            android:id="@+id/targetFishTop"
+            android:layout_width="100dp"
+            android:layout_height="75dp"
+            android:layout_margin="4dp"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+
+        <!-- Flanker 3 -->
+        <ImageView
+            android:id="@+id/flanker3Top"
+            android:layout_width="80dp"
+            android:layout_height="60dp"
+            android:layout_margin="4dp"
+            android:visibility="gone" />
+
+        <!-- Flanker 4 (extremo derecho) -->
+        <ImageView
+            android:id="@+id/flanker4Top"
+            android:layout_width="80dp"
+            android:layout_height="60dp"
+            android:layout_margin="4dp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- Contenedor principal para los estímulos Flanker ABAJO -->
+    <LinearLayout
+        android:id="@+id/flankerContainerBottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@+id/fixationCross"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <!-- Flanker 1 (extremo izquierdo) -->
+        <ImageView
+            android:id="@+id/flanker1Bottom"
+            android:layout_width="80dp"
+            android:layout_height="60dp"
+            android:layout_margin="4dp"
+            android:visibility="gone" />
+
+        <!-- Flanker 2 -->
+        <ImageView
+            android:id="@+id/flanker2Bottom"
+            android:layout_width="80dp"
+            android:layout_height="60dp"
+            android:layout_margin="4dp"
+            android:visibility="gone" />
+
+        <!-- Target (Pez central) -->
+        <ImageView
+            android:id="@+id/targetFishBottom"
+            android:layout_width="100dp"
+            android:layout_height="75dp"
+            android:layout_margin="4dp"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+
+        <!-- Flanker 3 -->
+        <ImageView
+            android:id="@+id/flanker3Bottom"
+            android:layout_width="80dp"
+            android:layout_height="60dp"
+            android:layout_margin="4dp"
+            android:visibility="gone" />
+
+        <!-- Flanker 4 (extremo derecho) -->
+        <ImageView
+            android:id="@+id/flanker4Bottom"
+            android:layout_width="80dp"
+            android:layout_height="60dp"
+            android:layout_margin="4dp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- Fixation Cross - Always in center -->
+    <ImageView
+        android:id="@+id/fixationCross"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_centerInParent="true"
+        android:src="@drawable/ic_cross"
+        android:visibility="visible" />
+
+    <!-- Block Transition Text -->
+    <TextView
+        android:id="@+id/blockText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text=""
+        android:textSize="48sp"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        android:visibility="gone" />
+
+    <!-- Ready Screen Container -->
+    <LinearLayout
+        android:id="@+id/readyContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/readyText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="¿Listo?"
+            android:textSize="72sp"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:layout_marginBottom="80dp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/continueButton"
+                android:layout_width="300dp"
+                android:layout_height="100dp"
+                android:text="Continuar"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:layout_marginEnd="50dp"
+                android:backgroundTint="#4CAF50"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/repeatButton"
+                android:layout_width="300dp"
+                android:layout_height="100dp"
+                android:text="Repetir instrucciones"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:backgroundTint="#2196F3"
+                android:textColor="#FFFFFF" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Continue Screen Container -->
+    <LinearLayout
+        android:id="@+id/continueContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp"
+        android:background="#ffffff"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/continueText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="¿Continuar?"
+            android:textSize="72sp"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:layout_marginBottom="80dp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/continueConfirmButton"
+                android:layout_width="300dp"
+                android:layout_height="100dp"
+                android:text="Continuar"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:layout_marginEnd="50dp"
+                android:backgroundTint="#4CAF50"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/stopTestButton"
+                android:layout_width="300dp"
+                android:layout_height="100dp"
+                android:text="Parar"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:backgroundTint="#F44336"
+                android:textColor="#FFFFFF" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Button Container -->
+    <LinearLayout
+        android:id="@+id/buttonContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <!-- Botón izquierdo -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/leftButton"
+                android:layout_width="200dp"
+                android:layout_height="80dp"
+                android:background="@drawable/gray_button"
+                android:backgroundTint="@null"
+                android:text="←"
+                android:textSize="48sp"
+                android:textStyle="bold"
+                android:textColor="#000000"
+                style="@style/Widget.AppCompat.Button.Borderless" />
+
+        </LinearLayout>
+
+        <!-- Botón derecho -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/rightButton"
+                android:layout_width="200dp"
+                android:layout_height="80dp"
+                android:background="@drawable/gray_button"
+                android:backgroundTint="@null"
+                android:text="→"
+                android:textSize="48sp"
+                android:textStyle="bold"
+                android:textColor="#000000"
+                style="@style/Widget.AppCompat.Button.Borderless" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>
