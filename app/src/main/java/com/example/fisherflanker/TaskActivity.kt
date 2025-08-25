@@ -167,6 +167,7 @@ class TaskActivity : AppCompatActivity() {
 
     // Complete trial configurations - 168 trials total
     // Format: Triple(targetDirection, flankerDirection, condition)
+    // For neutral condition, flankerDirection is ignored (no flankers shown)
     private val trialConfigs = listOf(
         // Bloque de práctica (1-24)
         Triple("left", "left", "congruente"),      // 1
@@ -177,10 +178,10 @@ class TaskActivity : AppCompatActivity() {
         Triple("right", "left", "incongruente"),   // 6
         Triple("left", "right", "incongruente"),   // 7
         Triple("right", "left", "incongruente"),   // 8
-        Triple("left", "neutral", "neutral"),      // 9
-        Triple("right", "neutral", "neutral"),     // 10
-        Triple("left", "neutral", "neutral"),      // 11
-        Triple("right", "neutral", "neutral"),     // 12
+        Triple("left", "left", "neutral"),         // 9 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 10 - flankerDirection ignored
+        Triple("left", "left", "neutral"),         // 11 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 12 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 13
         Triple("right", "right", "congruente"),    // 14
         Triple("left", "left", "congruente"),      // 15
@@ -189,20 +190,20 @@ class TaskActivity : AppCompatActivity() {
         Triple("right", "left", "incongruente"),   // 18
         Triple("left", "right", "incongruente"),   // 19
         Triple("right", "left", "incongruente"),   // 20
-        Triple("left", "neutral", "neutral"),      // 21
-        Triple("right", "neutral", "neutral"),     // 22
-        Triple("left", "neutral", "neutral"),      // 23
-        Triple("right", "neutral", "neutral"),     // 24
+        Triple("left", "left", "neutral"),         // 21 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 22 - flankerDirection ignored
+        Triple("left", "left", "neutral"),         // 23 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 24 - flankerDirection ignored
 
         // Bloque 1 (25-72)
         Triple("right", "right", "congruente"),    // 25
-        Triple("left", "neutral", "neutral"),      // 26
+        Triple("left", "left", "neutral"),         // 26 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 27
-        Triple("right", "neutral", "neutral"),     // 28
+        Triple("right", "right", "neutral"),       // 28 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 29
         Triple("right", "left", "incongruente"),   // 30
         Triple("left", "right", "incongruente"),   // 31
-        Triple("right", "neutral", "neutral"),     // 32
+        Triple("right", "right", "neutral"),       // 32 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 33
         Triple("right", "right", "congruente"),    // 34
         Triple("left", "right", "incongruente"),   // 35
@@ -211,14 +212,14 @@ class TaskActivity : AppCompatActivity() {
         Triple("right", "left", "incongruente"),   // 38
         Triple("right", "left", "incongruente"),   // 39
         Triple("right", "left", "incongruente"),   // 40
-        Triple("right", "neutral", "neutral"),     // 41
-        Triple("right", "neutral", "neutral"),     // 42
+        Triple("right", "right", "neutral"),       // 41 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 42 - flankerDirection ignored
         Triple("right", "left", "incongruente"),   // 43
         Triple("right", "left", "incongruente"),   // 44
-        Triple("left", "neutral", "neutral"),      // 45
+        Triple("left", "left", "neutral"),         // 45 - flankerDirection ignored
         Triple("right", "right", "congruente"),    // 46
         Triple("left", "right", "incongruente"),   // 47
-        Triple("left", "neutral", "neutral"),      // 48
+        Triple("left", "left", "neutral"),         // 48 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 49
         Triple("right", "right", "congruente"),    // 50
         Triple("left", "left", "congruente"),      // 51
@@ -226,33 +227,32 @@ class TaskActivity : AppCompatActivity() {
         Triple("right", "left", "incongruente"),   // 53
         Triple("left", "right", "incongruente"),   // 54
         Triple("right", "right", "congruente"),    // 55
-        Triple("left", "neutral", "neutral"),      // 56
-        Triple("right", "neutral", "neutral"),     // 57
+        Triple("left", "left", "neutral"),         // 56 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 57 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 58
         Triple("left", "right", "incongruente"),   // 59
         Triple("right", "left", "incongruente"),   // 60
-        Triple("right", "neutral", "neutral"),     // 61
-        Triple("right", "neutral", "neutral"),     // 62
+        Triple("right", "right", "neutral"),       // 61 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 62 - flankerDirection ignored
         Triple("left", "right", "incongruente"),   // 63
-        Triple("left", "neutral", "neutral"),      // 64
-        Triple("left", "neutral", "neutral"),      // 65
-        Triple("right", "neutral", "neutral"),     // 66
-        Triple("left", "neutral", "neutral"),      // 67
+        Triple("left", "left", "neutral"),         // 64 - flankerDirection ignored
+        Triple("left", "left", "neutral"),         // 65 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 66 - flankerDirection ignored
+        Triple("left", "left", "neutral"),         // 67 - flankerDirection ignored
         Triple("right", "right", "congruente"),    // 68
-        Triple("left", "neutral", "neutral"),      // 69
+        Triple("left", "left", "neutral"),         // 69 - flankerDirection ignored
         Triple("left", "right", "incongruente"),   // 70
         Triple("left", "left", "congruente"),      // 71
-        Triple("left", "right", "incongruente"),   // 72
 
         // Bloque 2 (73-120)
         Triple("right", "right", "congruente"),    // 73
-        Triple("left", "neutral", "neutral"),      // 74
+        Triple("left", "left", "neutral"),         // 74 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 75
-        Triple("right", "neutral", "neutral"),     // 76
+        Triple("right", "right", "neutral"),       // 76 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 77
         Triple("right", "left", "incongruente"),   // 78
         Triple("left", "right", "incongruente"),   // 79
-        Triple("right", "neutral", "neutral"),     // 80
+        Triple("right", "right", "neutral"),       // 80 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 81
         Triple("right", "right", "congruente"),    // 82
         Triple("left", "right", "incongruente"),   // 83
@@ -261,14 +261,14 @@ class TaskActivity : AppCompatActivity() {
         Triple("right", "left", "incongruente"),   // 86
         Triple("right", "left", "incongruente"),   // 87
         Triple("right", "left", "incongruente"),   // 88
-        Triple("right", "neutral", "neutral"),     // 89
-        Triple("right", "neutral", "neutral"),     // 90
+        Triple("right", "right", "neutral"),       // 89 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 90 - flankerDirection ignored
         Triple("right", "left", "incongruente"),   // 91
         Triple("right", "left", "incongruente"),   // 92
-        Triple("left", "neutral", "neutral"),      // 93
+        Triple("left", "left", "neutral"),         // 93 - flankerDirection ignored
         Triple("right", "right", "congruente"),    // 94
         Triple("left", "right", "incongruente"),   // 95
-        Triple("left", "neutral", "neutral"),      // 96
+        Triple("left", "left", "neutral"),         // 96 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 97
         Triple("right", "right", "congruente"),    // 98
         Triple("left", "left", "congruente"),      // 99
@@ -276,33 +276,81 @@ class TaskActivity : AppCompatActivity() {
         Triple("right", "left", "incongruente"),   // 101
         Triple("left", "right", "incongruente"),   // 102
         Triple("right", "right", "congruente"),    // 103
-        Triple("left", "neutral", "neutral"),      // 104
-        Triple("right", "neutral", "neutral"),     // 105
+        Triple("left", "left", "neutral"),         // 104 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 105 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 106
         Triple("left", "right", "incongruente"),   // 107
         Triple("right", "left", "incongruente"),   // 108
-        Triple("right", "neutral", "neutral"),     // 109
-        Triple("right", "neutral", "neutral"),     // 110
+        Triple("right", "right", "neutral"),       // 109 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 110 - flankerDirection ignored
         Triple("left", "right", "incongruente"),   // 111
-        Triple("left", "neutral", "neutral"),      // 112
-        Triple("left", "neutral", "neutral"),      // 113
-        Triple("right", "neutral", "neutral"),     // 114
-        Triple("left", "neutral", "neutral"),      // 115
+        Triple("left", "left", "neutral"),         // 112 - flankerDirection ignored
+        Triple("left", "left", "neutral"),         // 113 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 114 - flankerDirection ignored
+        Triple("left", "left", "neutral"),         // 115 - flankerDirection ignored
         Triple("right", "right", "congruente"),    // 116
-        Triple("left", "neutral", "neutral"),      // 117
+        Triple("left", "left", "neutral"),         // 117 - flankerDirection ignored
+        Triple("left", "right", "incongruente"),   // 118
+        Triple("left", "left", "congruente"),      // 119
+        Triple("left", "right", "incongruente"),   // 120
+        Triple("right", "right", "congruente"),    // 73
+        Triple("left", "left", "neutral"),         // 74 - flankerDirection ignored
+        Triple("left", "left", "congruente"),      // 75
+        Triple("right", "right", "neutral"),       // 76 - flankerDirection ignored
+        Triple("left", "left", "congruente"),      // 77
+        Triple("right", "left", "incongruente"),   // 78
+        Triple("left", "right", "incongruente"),   // 79
+        Triple("right", "right", "neutral"),       // 80 - flankerDirection ignored
+        Triple("left", "left", "congruente"),      // 81
+        Triple("right", "right", "congruente"),    // 82
+        Triple("left", "right", "incongruente"),   // 83
+        Triple("right", "right", "congruente"),    // 84
+        Triple("left", "left", "congruente"),      // 85
+        Triple("right", "left", "incongruente"),   // 86
+        Triple("right", "left", "incongruente"),   // 87
+        Triple("right", "left", "incongruente"),   // 88
+        Triple("right", "right", "neutral"),       // 89 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 90 - flankerDirection ignored
+        Triple("right", "left", "incongruente"),   // 91
+        Triple("right", "left", "incongruente"),   // 92
+        Triple("left", "left", "neutral"),         // 93 - flankerDirection ignored
+        Triple("right", "right", "congruente"),    // 94
+        Triple("left", "right", "incongruente"),   // 95
+        Triple("left", "left", "neutral"),         // 96 - flankerDirection ignored
+        Triple("left", "left", "congruente"),      // 97
+        Triple("right", "right", "congruente"),    // 98
+        Triple("left", "left", "congruente"),      // 99
+        Triple("right", "right", "congruente"),    // 100
+        Triple("right", "left", "incongruente"),   // 101
+        Triple("left", "right", "incongruente"),   // 102
+        Triple("right", "right", "congruente"),    // 103
+        Triple("left", "left", "neutral"),         // 104 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 105 - flankerDirection ignored
+        Triple("left", "left", "congruente"),      // 106
+        Triple("left", "right", "incongruente"),   // 107
+        Triple("right", "left", "incongruente"),   // 108
+        Triple("right", "right", "neutral"),       // 109 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 110 - flankerDirection ignored
+        Triple("left", "right", "incongruente"),   // 111
+        Triple("left", "left", "neutral"),         // 112 - flankerDirection ignored
+        Triple("left", "left", "neutral"),         // 113 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 114 - flankerDirection ignored
+        Triple("left", "left", "neutral"),         // 115 - flankerDirection ignored
+        Triple("right", "right", "congruente"),    // 116
+        Triple("left", "left", "neutral"),         // 117 - flankerDirection ignored
         Triple("left", "right", "incongruente"),   // 118
         Triple("left", "left", "congruente"),      // 119
         Triple("left", "right", "incongruente"),   // 120
 
         // Bloque 3 (121-168)
         Triple("right", "right", "congruente"),    // 121
-        Triple("left", "neutral", "neutral"),      // 122
+        Triple("left", "left", "neutral"),         // 122 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 123
-        Triple("right", "neutral", "neutral"),     // 124
+        Triple("right", "right", "neutral"),       // 124 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 125
         Triple("right", "left", "incongruente"),   // 126
         Triple("left", "right", "incongruente"),   // 127
-        Triple("right", "neutral", "neutral"),     // 128
+        Triple("right", "right", "neutral"),       // 128 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 129
         Triple("right", "right", "congruente"),    // 130
         Triple("left", "right", "incongruente"),   // 131
@@ -311,14 +359,14 @@ class TaskActivity : AppCompatActivity() {
         Triple("right", "left", "incongruente"),   // 134
         Triple("right", "left", "incongruente"),   // 135
         Triple("right", "left", "incongruente"),   // 136
-        Triple("right", "neutral", "neutral"),     // 137
-        Triple("right", "neutral", "neutral"),     // 138
+        Triple("right", "right", "neutral"),       // 137 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 138 - flankerDirection ignored
         Triple("right", "left", "incongruente"),   // 139
         Triple("right", "left", "incongruente"),   // 140
-        Triple("left", "neutral", "neutral"),      // 141
+        Triple("left", "left", "neutral"),         // 141 - flankerDirection ignored
         Triple("right", "right", "congruente"),    // 142
         Triple("left", "right", "incongruente"),   // 143
-        Triple("left", "neutral", "neutral"),      // 144
+        Triple("left", "left", "neutral"),         // 144 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 145
         Triple("right", "right", "congruente"),    // 146
         Triple("left", "left", "congruente"),      // 147
@@ -326,20 +374,20 @@ class TaskActivity : AppCompatActivity() {
         Triple("right", "left", "incongruente"),   // 149
         Triple("left", "right", "incongruente"),   // 150
         Triple("right", "right", "congruente"),    // 151
-        Triple("left", "neutral", "neutral"),      // 152
-        Triple("right", "neutral", "neutral"),     // 153
+        Triple("left", "left", "neutral"),         // 152 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 153 - flankerDirection ignored
         Triple("left", "left", "congruente"),      // 154
         Triple("left", "right", "incongruente"),   // 155
         Triple("right", "left", "incongruente"),   // 156
-        Triple("right", "neutral", "neutral"),     // 157
-        Triple("right", "neutral", "neutral"),     // 158
+        Triple("right", "right", "neutral"),       // 157 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 158 - flankerDirection ignored
         Triple("left", "right", "incongruente"),   // 159
-        Triple("left", "neutral", "neutral"),      // 160
-        Triple("left", "neutral", "neutral"),      // 161
-        Triple("right", "neutral", "neutral"),     // 162
-        Triple("left", "neutral", "neutral"),      // 163
+        Triple("left", "left", "neutral"),         // 160 - flankerDirection ignored
+        Triple("left", "left", "neutral"),         // 161 - flankerDirection ignored
+        Triple("right", "right", "neutral"),       // 162 - flankerDirection ignored
+        Triple("left", "left", "neutral"),         // 163 - flankerDirection ignored
         Triple("right", "right", "congruente"),    // 164
-        Triple("left", "neutral", "neutral"),      // 165
+        Triple("left", "left", "neutral"),         // 165 - flankerDirection ignored
         Triple("left", "right", "incongruente"),   // 166
         Triple("left", "left", "congruente"),      // 167
         Triple("left", "right", "incongruente")    // 168
@@ -953,74 +1001,81 @@ class TaskActivity : AppCompatActivity() {
             // Show fish in top container
             flankerContainerTop.visibility = View.VISIBLE
 
-            // Set target fish
+            // Set target fish (always visible)
             targetFishTop.visibility = View.VISIBLE
             when (targetDirection) {
                 "left" -> targetFishTop.setImageResource(R.drawable.ic_fish_left)
                 "right" -> targetFishTop.setImageResource(R.drawable.ic_fish_right)
             }
 
-            // Set flanker fish
-            val flankerResource = when (flankerDirection) {
-                "left" -> R.drawable.ic_fish_left
-                "right" -> R.drawable.ic_fish_right
-                "neutral" -> R.drawable.ic_fish_neutral
-                else -> R.drawable.ic_fish_neutral
-            }
+            // Only show flankers if NOT neutral condition
+            if (currentCondition != "neutral") {
+                // Set flanker fish direction
+                val flankerResource = when (flankerDirection) {
+                    "left" -> R.drawable.ic_fish_left
+                    "right" -> R.drawable.ic_fish_right
+                    else -> R.drawable.ic_fish_right // Default fallback
+                }
 
-            // Show all flankers with the same direction
-            flanker1Top.apply {
-                setImageResource(flankerResource)
-                visibility = View.VISIBLE
+                // Show all flankers with the same direction
+                flanker1Top.apply {
+                    setImageResource(flankerResource)
+                    visibility = View.VISIBLE
+                }
+                flanker2Top.apply {
+                    setImageResource(flankerResource)
+                    visibility = View.VISIBLE
+                }
+                flanker3Top.apply {
+                    setImageResource(flankerResource)
+                    visibility = View.VISIBLE
+                }
+                flanker4Top.apply {
+                    setImageResource(flankerResource)
+                    visibility = View.VISIBLE
+                }
             }
-            flanker2Top.apply {
-                setImageResource(flankerResource)
-                visibility = View.VISIBLE
-            }
-            flanker3Top.apply {
-                setImageResource(flankerResource)
-                visibility = View.VISIBLE
-            }
-            flanker4Top.apply {
-                setImageResource(flankerResource)
-                visibility = View.VISIBLE
-            }
+            // If neutral, flankers remain hidden (only target fish visible)
+
         } else {
             // Show fish in bottom container
             flankerContainerBottom.visibility = View.VISIBLE
 
-            // Set target fish
+            // Set target fish (always visible)
             targetFishBottom.visibility = View.VISIBLE
             when (targetDirection) {
                 "left" -> targetFishBottom.setImageResource(R.drawable.ic_fish_left)
                 "right" -> targetFishBottom.setImageResource(R.drawable.ic_fish_right)
             }
 
-            // Set flanker fish
-            val flankerResource = when (flankerDirection) {
-                "left" -> R.drawable.ic_fish_left
-                "right" -> R.drawable.ic_fish_right
-                "neutral" -> R.drawable.ic_fish_neutral
-                else -> R.drawable.ic_fish_neutral
-            }
+            // Only show flankers if NOT neutral condition
+            if (currentCondition != "neutral") {
+                // Set flanker fish direction
+                val flankerResource = when (flankerDirection) {
+                    "left" -> R.drawable.ic_fish_left
+                    "right" -> R.drawable.ic_fish_right
+                    else -> R.drawable.ic_fish_right // Default fallback
+                }
 
-            // Show all flankers with the same direction
-            flanker1Bottom.apply {
-                setImageResource(flankerResource)
-                visibility = View.VISIBLE
+                // Show all flankers with the same direction
+                flanker1Bottom.apply {
+                    setImageResource(flankerResource)
+                    visibility = View.VISIBLE
+                }
+                flanker2Bottom.apply {
+                    setImageResource(flankerResource)
+                    visibility = View.VISIBLE
+                }
+                flanker3Bottom.apply {
+                    setImageResource(flankerResource)
+                    visibility = View.VISIBLE
+                }
+                flanker4Bottom.apply {
+                    setImageResource(flankerResource)
+                    visibility = View.VISIBLE
+                }
             }
-            flanker2Bottom.apply {
-                setImageResource(flankerResource)
-                visibility = View.VISIBLE
-            }
-            flanker3Bottom.apply {
-                setImageResource(flankerResource)
-                visibility = View.VISIBLE
-            }
-            flanker4Bottom.apply {
-                setImageResource(flankerResource)
-                visibility = View.VISIBLE
-            }
+            // If neutral, flankers remain hidden (only target fish visible)
         }
     }
 
@@ -1055,11 +1110,15 @@ class TaskActivity : AppCompatActivity() {
 
         // Determine if response is correct
         val targetDirectionSpanish = if (targetDirection == "left") "izquierda" else "derecha"
-        val flankerDirectionSpanish = when (flankerDirection) {
-            "left" -> "izquierda"
-            "right" -> "derecha"
-            else -> "neutral"
+
+        // For neutral condition, flankerDirection should be "na" in the output
+        val flankerDirectionSpanish = when {
+            currentCondition == "neutral" -> "na"
+            flankerDirection == "left" -> "izquierda"
+            flankerDirection == "right" -> "derecha"
+            else -> "na"
         }
+
         val buttonPressedSpanish = if (buttonSide == "left") "izquierda" else "derecha"
         val fishLocationSpanish = if (currentLocation == "top") "arriba" else "abajo"
 
