@@ -9,4 +9,5 @@
     <color name="white">#FFFFFFFF</color>
     <color name="gray_light">#F5F5F5</color>
     <color name="gray_medium">#909090</color>
+    <color name="experiment_background">#58FFFC</color>
 </resources>

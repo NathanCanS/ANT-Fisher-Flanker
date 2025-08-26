@@ -34,7 +34,9 @@
 
         <activity
             android:name=".ResultsActivity"
-            android:screenOrientation="landscape" />
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.FisherFlanker.NoActionBar" />
+
 
         <provider
             android:name="androidx.core.content.FileProvider"

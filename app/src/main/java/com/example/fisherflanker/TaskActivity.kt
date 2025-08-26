@@ -93,6 +93,7 @@ class TaskActivity : AppCompatActivity() {
     private val practiceSessionData = mutableListOf<TaskResult>()
 
     private var firstButtonPress = true
+    private lateinit var rootLayout: View
 
     // Fish location sequence (1-168)
     private val locationSequence = listOf(
@@ -434,6 +435,7 @@ class TaskActivity : AppCompatActivity() {
     }
 
     private fun initViews() {
+        rootLayout = findViewById(R.id.rootLayout)
         fixationCross = findViewById(R.id.fixationCross)
 
         // Cue elements
@@ -603,6 +605,9 @@ class TaskActivity : AppCompatActivity() {
     private fun showBlockTransition(text: String) {
         currentScreen = "block_transition"
 
+        // Keep white background for transitions
+        rootLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.experiment_background))
+
         // If it's a continue screen, go directly
         if (text == "Continuar" || text == "Continuar 2") {
             showContinueScreen()
@@ -649,6 +654,9 @@ class TaskActivity : AppCompatActivity() {
 
     private fun showInstructionsScreen() {
         currentScreen = "instructions"
+
+        // Keep white background for instructions
+        rootLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.experiment_background))
 
         // Hide all elements
         fixationCross.visibility = View.VISIBLE  // Keep fixation cross visible
@@ -896,6 +904,9 @@ class TaskActivity : AppCompatActivity() {
     private fun showInitialFixationScreen() {
         currentScreen = "initial_fixation"
 
+        // Set background color to #58FFFC
+        rootLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.experiment_background))
+
         // Reset pause variables for new trial
         totalPausedTime = 0
 
@@ -915,6 +926,9 @@ class TaskActivity : AppCompatActivity() {
 
     private fun showCueScreen() {
         currentScreen = "cue"
+
+        // Set background color to #58FFFC
+        rootLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.experiment_background))
 
         // Keep fixation cross visible unless it's central cue
         fixationCross.visibility = if (currentCueType == "pista_central") View.GONE else View.VISIBLE
@@ -950,6 +964,9 @@ class TaskActivity : AppCompatActivity() {
     private fun showFinalFixationScreen() {
         currentScreen = "final_fixation"
 
+        // Set background color to #58FFFC
+        rootLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.experiment_background))
+
         // Show fixation cross
         fixationCross.visibility = View.VISIBLE
 
@@ -965,6 +982,10 @@ class TaskActivity : AppCompatActivity() {
 
     private fun showTaskScreen() {
         currentScreen = "task"
+
+        // Set background color to #58FFFC
+        rootLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.experiment_background))
+
         taskStartTime = System.currentTimeMillis()
         firstButtonPress = true
 
@@ -973,6 +994,8 @@ class TaskActivity : AppCompatActivity() {
 
         // Show buttons
         buttonContainer.visibility = View.VISIBLE
+        stopButton.visibility = View.VISIBLE
+        pauseButton.visibility = View.VISIBLE
 
         // Reset buttons
         resetButtons()
@@ -985,7 +1008,7 @@ class TaskActivity : AppCompatActivity() {
             if (currentScreen == "task" && !isPaused) {
                 handleTimeout()
             }
-        }, 4000)
+        }, 1700)
     }
 
     private fun displayFlankerStimuli() {
@@ -1175,12 +1198,12 @@ class TaskActivity : AppCompatActivity() {
         val delayTime = if (currentBlock == "Bloque de Práctica") {
             1000L // 1 second for practice block (to hear audio)
         } else {
-            500L  // 0.5 seconds for main blocks (no audio)
+            300L  // 0.3 seconds for main blocks (no audio)
         }
 
         // Proceed to next trial
         handler.postDelayed({
-            showBlankScreen()
+            showPostTaskFixationScreen()
         }, delayTime)
     }
 
@@ -1234,11 +1257,42 @@ class TaskActivity : AppCompatActivity() {
             sessionData.add(result)
         }
 
-        showBlankScreen()
+        showPostTaskFixationScreen()
+    }
+
+    private fun showPostTaskFixationScreen() {
+        currentScreen = "post_task_fixation"
+
+        // Set background color to #58FFFC (same as other experiment screens)
+        rootLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.experiment_background))
+
+        // Show only fixation cross in center
+        fixationCross.visibility = View.VISIBLE
+
+        // Hide all other elements
+        flankerContainerTop.visibility = View.GONE
+        flankerContainerBottom.visibility = View.GONE
+        buttonContainer.visibility = View.GONE
+        blockText.visibility = View.GONE
+        readyContainer.visibility = View.GONE
+        continueContainer.visibility = View.GONE
+
+        // Hide all asterisks
+        hideCueAsterisks()
+
+        // Show post task fixation for 1000ms then proceed to blank screen
+        handler.postDelayed({
+            if (currentScreen == "post_task_fixation" && !isPaused) {
+                showBlankScreen()
+            }
+        }, 1000)
     }
 
     private fun showBlankScreen() {
         currentScreen = "blank"
+
+        // Reset background to white for blank screen
+        rootLayout.setBackgroundColor(ContextCompat.getColor(this, android.R.color.white))
 
         // Hide all elements including fixation cross
         fixationCross.visibility = View.GONE
@@ -1247,6 +1301,8 @@ class TaskActivity : AppCompatActivity() {
         buttonContainer.visibility = View.GONE
         blockText.visibility = View.GONE
         readyContainer.visibility = View.GONE
+        pauseButton.visibility = View.GONE
+        stopButton.visibility = View.GONE
 
         // Hide all asterisks
         hideCueAsterisks()
@@ -1267,6 +1323,9 @@ class TaskActivity : AppCompatActivity() {
     private fun showReadyScreen() {
         currentScreen = "ready"
 
+        // Keep white background for ready screen
+        rootLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.experiment_background))
+
         // Hide all other elements
         fixationCross.visibility = View.GONE
         flankerContainerTop.visibility = View.GONE
@@ -1285,6 +1344,9 @@ class TaskActivity : AppCompatActivity() {
 
     private fun showContinueScreen() {
         currentScreen = "continue"
+
+        // Keep white background for continue screen
+        rootLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.experiment_background))
 
         // Clear all pending handlers to avoid auto-advance
         handler.removeCallbacksAndMessages(null)
@@ -1306,6 +1368,8 @@ class TaskActivity : AppCompatActivity() {
 
     private fun showFinalScreen() {
         currentScreen = "block_transition"
+
+        rootLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.experiment_background))
 
         // Hide all elements except block text
         fixationCross.visibility = View.GONE
@@ -1335,6 +1399,8 @@ class TaskActivity : AppCompatActivity() {
         buttonContainer.visibility = View.GONE
         blockText.visibility = View.GONE
         readyContainer.visibility = View.GONE
+        pauseButton.visibility = View.GONE
+        stopButton.visibility = View.GONE
 
         // Show final blank screen for 500ms then return to main menu
         handler.postDelayed({
@@ -1456,6 +1522,14 @@ class TaskActivity : AppCompatActivity() {
                     // Time has already passed - timeout immediately
                     handleTimeout()
                 }
+            }
+            "post_task_fixation" -> {
+                // Continue post task fixation screen
+                handler.postDelayed({
+                    if (!isPaused) {
+                        showBlankScreen()
+                    }
+                }, 100)
             }
             "block_transition" -> {
                 // Resume audio for blocks with audio
