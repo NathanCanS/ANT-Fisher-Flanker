@@ -9,14 +9,16 @@
     android:fitsSystemWindows="true">
 
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Resultados de la Prueba"
         android:textSize="24sp"
         android:textStyle="bold"
         android:textColor="#333333"
         android:layout_marginTop="8dp"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:textAlignment="center" />
 
     <ScrollView
         android:layout_width="match_parent"
