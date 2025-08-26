@@ -1159,6 +1159,7 @@ class TaskActivity : AppCompatActivity() {
         // Play feedback audio only in practice block
         if (currentBlock == "Bloque de Práctica") {
             if (isCorrect) {
+                showFishWithBubblesForCorrectResponse()
                 playCorrectSound()
             } else {
                 playIncorrectSound()
@@ -1258,6 +1259,31 @@ class TaskActivity : AppCompatActivity() {
         }
 
         showPostTaskFixationScreen()
+    }
+
+    private fun showFishWithBubblesForCorrectResponse() {
+        // Determine which target fish to replace based on location and direction
+        if (currentLocation == "top") {
+            // Replace top target fish with bubble version
+            when (targetDirection) {
+                "left" -> {
+                    targetFishTop.setImageResource(R.drawable.ic_fish_left_bubbles)
+                }
+                "right" -> {
+                    targetFishTop.setImageResource(R.drawable.ic_fish_right_bubbles)
+                }
+            }
+        } else {
+            // Replace bottom target fish with bubble version
+            when (targetDirection) {
+                "left" -> {
+                    targetFishBottom.setImageResource(R.drawable.ic_fish_left_bubbles)
+                }
+                "right" -> {
+                    targetFishBottom.setImageResource(R.drawable.ic_fish_right_bubbles)
+                }
+            }
+        }
     }
 
     private fun showPostTaskFixationScreen() {
