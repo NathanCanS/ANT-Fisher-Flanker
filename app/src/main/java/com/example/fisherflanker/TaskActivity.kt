@@ -12,6 +12,10 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.bumptech.glide.load.resource.gif.GifDrawable
+import com.bumptech.glide.request.target.ImageViewTarget
 
 class TaskActivity : AppCompatActivity() {
 
@@ -658,87 +662,100 @@ class TaskActivity : AppCompatActivity() {
         // Keep white background for instructions
         rootLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.experiment_background))
 
-        // Hide all elements
-        fixationCross.visibility = View.VISIBLE  // Keep fixation cross visible
-        flankerContainerTop.visibility = View.GONE
-        flankerContainerBottom.visibility = View.GONE
-        buttonContainer.visibility = View.GONE
-        readyContainer.visibility = View.GONE
-        continueContainer.visibility = View.GONE
-        blockText.visibility = View.GONE
+            // Hide all elements except what we need for demonstration
+            fixationCross.visibility = View.VISIBLE  // Keep fixation cross visible
+            flankerContainerTop.visibility = View.GONE
+            flankerContainerBottom.visibility = View.VISIBLE // Show bottom container for demonstration
+            buttonContainer.visibility = View.VISIBLE
+            readyContainer.visibility = View.GONE
+            continueContainer.visibility = View.GONE
+            blockText.visibility = View.GONE
 
-        // Show fish in bottom container for instructions
-        flankerContainerBottom.visibility = View.VISIBLE
+            // Show all fish in bottom container with same direction (congruent example)
+            // Using right-facing fish as example
+            flanker1Bottom.visibility = View.VISIBLE
+            flanker1Bottom.setImageResource(R.drawable.ic_fish_right)
 
-        // Hide all flankers except the center fish
-        flanker1Bottom.visibility = View.GONE
-        flanker2Bottom.visibility = View.GONE
-        flanker3Bottom.visibility = View.GONE
-        flanker4Bottom.visibility = View.GONE
+            flanker2Bottom.visibility = View.VISIBLE
+            flanker2Bottom.setImageResource(R.drawable.ic_fish_right)
 
-        // Show only the center fish as example
-        targetFishBottom.visibility = View.VISIBLE
-        targetFishBottom.setImageResource(R.drawable.ic_fish_right)
+            targetFishBottom.visibility = View.VISIBLE
+            targetFishBottom.setImageResource(R.drawable.ic_fish_right)
 
-        // Show buttons for demonstration (but don't record responses)
-        buttonContainer.visibility = View.VISIBLE
-        resetButtons()
+            flanker3Bottom.visibility = View.VISIBLE
+            flanker3Bottom.setImageResource(R.drawable.ic_fish_right)
 
-        // Temporarily set button listeners for instructions screen
-        leftButton.setOnClickListener {
-            // Visual feedback only - no data recording
-            playInstructionButtonSound(false)
-        }
-        rightButton.setOnClickListener {
-            // Visual feedback only - no data recording
-            playInstructionButtonSound(true)
-        }
+            flanker4Bottom.visibility = View.VISIBLE
+            flanker4Bottom.setImageResource(R.drawable.ic_fish_right)
 
-        // Play instructions audio
-        try {
-            instructionsPlayer?.let { player ->
-                if (player.isPlaying) {
-                    player.stop()
-                    player.prepare()
-                }
+            // Show buttons for demonstration (but don't record responses)
+            resetButtons()
 
-                player.setOnCompletionListener {
-                    // Once audio finishes, hide the fish and buttons, then proceed
-                    handler.postDelayed({
-                        if (!isPaused && currentScreen == "instructions") {
-                            flankerContainerBottom.visibility = View.GONE
-                            targetFishBottom.visibility = View.GONE
-                            buttonContainer.visibility = View.GONE
-                            fixationCross.visibility = View.GONE
-
-                            // Restore normal button listeners
-                            setupButtonListeners()
-
-                            proceedToNextPhase()
-                        }
-                    }, 1000)
-                }
-
-                player.start()
+            // Temporarily set button listeners for instructions screen
+            leftButton.setOnClickListener {
+                // Visual feedback only - no data recording
+                playInstructionButtonSound(false) // Incorrect for this example
             }
-        } catch (e: Exception) {
-            e.printStackTrace()
-            // On error, continue after delay
-            handler.postDelayed({
-                if (!isPaused && currentScreen == "instructions") {
-                    flankerContainerBottom.visibility = View.GONE
-                    targetFishBottom.visibility = View.GONE
-                    buttonContainer.visibility = View.GONE
-                    fixationCross.visibility = View.GONE
+            rightButton.setOnClickListener {
+                // Visual feedback only - no data recording
+                playInstructionButtonSound(true) // Correct for this example
+            }
 
-                    // Restore normal button listeners
-                    setupButtonListeners()
+            // Play instructions audio
+            try {
+                instructionsPlayer?.let { player ->
+                    if (player.isPlaying) {
+                        player.stop()
+                        player.prepare()
+                    }
 
-                    proceedToNextPhase()
+                    player.setOnCompletionListener {
+                        // Once audio finishes, hide the fish and buttons, then proceed
+                        handler.postDelayed({
+                            if (!isPaused && currentScreen == "instructions") {
+                                // Hide all fish
+                                flankerContainerBottom.visibility = View.GONE
+                                flanker1Bottom.visibility = View.GONE
+                                flanker2Bottom.visibility = View.GONE
+                                targetFishBottom.visibility = View.GONE
+                                flanker3Bottom.visibility = View.GONE
+                                flanker4Bottom.visibility = View.GONE
+                                buttonContainer.visibility = View.GONE
+                                fixationCross.visibility = View.GONE
+
+                                // Restore normal button listeners
+                                setupButtonListeners()
+
+                                proceedToNextPhase()
+                            }
+                        }, 1000)
+                    }
+
+                    player.start()
                 }
-            }, 3000)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                // On error, continue after delay
+                handler.postDelayed({
+                    if (!isPaused && currentScreen == "instructions") {
+                        // Hide all fish
+                        flankerContainerBottom.visibility = View.GONE
+                        flanker1Bottom.visibility = View.GONE
+                        flanker2Bottom.visibility = View.GONE
+                        targetFishBottom.visibility = View.GONE
+                        flanker3Bottom.visibility = View.GONE
+                        flanker4Bottom.visibility = View.GONE
+                        buttonContainer.visibility = View.GONE
+                        fixationCross.visibility = View.GONE
+
+                        // Restore normal button listeners
+                        setupButtonListeners()
+
+                        proceedToNextPhase()
+                    }
+                }, 3000)
+            }
         }
-    }
 
     private fun playInstructionButtonSound(isCorrect: Boolean) {
         // Play sound for demonstration purposes during instructions
@@ -1024,16 +1041,13 @@ class TaskActivity : AppCompatActivity() {
             // Show fish in top container
             flankerContainerTop.visibility = View.VISIBLE
 
-            // Set target fish (always visible)
+            // Set target fish (always visible) - use normal fish image
             targetFishTop.visibility = View.VISIBLE
-            when (targetDirection) {
-                "left" -> targetFishTop.setImageResource(R.drawable.ic_fish_left)
-                "right" -> targetFishTop.setImageResource(R.drawable.ic_fish_right)
-            }
+            resetFishToNormal(targetFishTop, targetDirection)
 
             // Only show flankers if NOT neutral condition
             if (currentCondition != "neutral") {
-                // Set flanker fish direction
+                // Set flanker fish direction with normal images
                 val flankerResource = when (flankerDirection) {
                     "left" -> R.drawable.ic_fish_left
                     "right" -> R.drawable.ic_fish_right
@@ -1058,22 +1072,18 @@ class TaskActivity : AppCompatActivity() {
                     visibility = View.VISIBLE
                 }
             }
-            // If neutral, flankers remain hidden (only target fish visible)
 
         } else {
             // Show fish in bottom container
             flankerContainerBottom.visibility = View.VISIBLE
 
-            // Set target fish (always visible)
+            // Set target fish (always visible) - use normal fish image
             targetFishBottom.visibility = View.VISIBLE
-            when (targetDirection) {
-                "left" -> targetFishBottom.setImageResource(R.drawable.ic_fish_left)
-                "right" -> targetFishBottom.setImageResource(R.drawable.ic_fish_right)
-            }
+            resetFishToNormal(targetFishBottom, targetDirection)
 
             // Only show flankers if NOT neutral condition
             if (currentCondition != "neutral") {
-                // Set flanker fish direction
+                // Set flanker fish direction with normal images
                 val flankerResource = when (flankerDirection) {
                     "left" -> R.drawable.ic_fish_left
                     "right" -> R.drawable.ic_fish_right
@@ -1098,7 +1108,6 @@ class TaskActivity : AppCompatActivity() {
                     visibility = View.VISIBLE
                 }
             }
-            // If neutral, flankers remain hidden (only target fish visible)
         }
     }
 
@@ -1156,14 +1165,13 @@ class TaskActivity : AppCompatActivity() {
 
         val isCorrect = buttonSide == targetDirection
 
-        // Play feedback audio only in practice block
-        if (currentBlock == "Bloque de Práctica") {
-            if (isCorrect) {
-                showFishWithBubblesForCorrectResponse()
-                playCorrectSound()
-            } else {
-                playIncorrectSound()
-            }
+        // Visual and audio feedback for all blocks
+        if (isCorrect) {
+            // Replace target fish with bubble version for correct responses
+            showFishWithBubblesForCorrectResponse()
+            playCorrectSound()
+        } else {
+            playIncorrectSound()
         }
 
         // Save result
@@ -1196,13 +1204,9 @@ class TaskActivity : AppCompatActivity() {
         }
 
         // Delay based on block type
-        val delayTime = if (currentBlock == "Bloque de Práctica") {
-            1000L // 1 second for practice block (to hear audio)
-        } else {
-            300L  // 0.3 seconds for main blocks (no audio)
-        }
+        val delayTime = 1000L
 
-        // Proceed to next trial
+        // Proceed to POST TASK FIXATION screen
         handler.postDelayed({
             showPostTaskFixationScreen()
         }, delayTime)
@@ -1264,27 +1268,68 @@ class TaskActivity : AppCompatActivity() {
     private fun showFishWithBubblesForCorrectResponse() {
         // Determine which target fish to replace based on location and direction
         if (currentLocation == "top") {
-            // Replace top target fish with bubble version
+            // Replace top target fish with animated bubble version
             when (targetDirection) {
                 "left" -> {
-                    targetFishTop.setImageResource(R.drawable.ic_fish_left_bubbles)
+                    loadAnimatedFishGif(targetFishTop, R.drawable.ic_fish_left_bubbles)
                 }
                 "right" -> {
-                    targetFishTop.setImageResource(R.drawable.ic_fish_right_bubbles)
+                    loadAnimatedFishGif(targetFishTop, R.drawable.ic_fish_right_bubbles)
                 }
             }
         } else {
-            // Replace bottom target fish with bubble version
+            // Replace bottom target fish with animated bubble version
             when (targetDirection) {
                 "left" -> {
-                    targetFishBottom.setImageResource(R.drawable.ic_fish_left_bubbles)
+                    loadAnimatedFishGif(targetFishBottom, R.drawable.ic_fish_left_bubbles)
                 }
                 "right" -> {
-                    targetFishBottom.setImageResource(R.drawable.ic_fish_right_bubbles)
+                    loadAnimatedFishGif(targetFishBottom, R.drawable.ic_fish_right_bubbles)
                 }
             }
         }
     }
+
+    // Method to load and play animated GIFs
+    private fun loadAnimatedFishGif(imageView: ImageView, gifResource: Int) {
+        Glide.with(this)
+            .asGif()
+            .load(gifResource)
+            .diskCacheStrategy(DiskCacheStrategy.NONE) // Disable caching for fresh animations
+            .skipMemoryCache(true)
+            .into(object : ImageViewTarget<GifDrawable>(imageView) {
+                override fun setResource(resource: GifDrawable?) {
+                    imageView.setImageDrawable(resource)
+                    // Scale up the image 3x times (always from normal 1.0 scale)
+                    imageView.scaleX = 1.3f
+                    imageView.scaleY = 1.3f
+                    // Set higher z-order to ensure the scaled fish appears above other elements
+                    imageView.elevation = 10f
+                    // Start the animation
+                    resource?.start()
+                }
+            })
+    }
+
+    // Method to stop animation and return to normal fish
+    private fun resetFishToNormal(imageView: ImageView, direction: String) {
+        // Stop any ongoing Glide loading
+        Glide.with(this).clear(imageView)
+
+        // Always reset scale to normal size (1.0)
+        imageView.scaleX = 1f
+        imageView.scaleY = 1f
+
+        // Reset elevation to normal
+        imageView.elevation = 0f
+
+        // Set back to normal fish image
+        when (direction) {
+            "left" -> imageView.setImageResource(R.drawable.ic_fish_left)
+            "right" -> imageView.setImageResource(R.drawable.ic_fish_right)
+        }
+    }
+
 
     private fun showPostTaskFixationScreen() {
         currentScreen = "post_task_fixation"
@@ -1309,7 +1354,7 @@ class TaskActivity : AppCompatActivity() {
         // Show post task fixation for 1000ms then proceed to blank screen
         handler.postDelayed({
             if (currentScreen == "post_task_fixation" && !isPaused) {
-                showBlankScreen()
+                startNextTrial()
             }
         }, 1000)
     }
@@ -1553,7 +1598,7 @@ class TaskActivity : AppCompatActivity() {
                 // Continue post task fixation screen
                 handler.postDelayed({
                     if (!isPaused) {
-                        showBlankScreen()
+                        startNextTrial()
                     }
                 }, 100)
             }

@@ -91,42 +91,42 @@
         <!-- Flanker 1 (extremo izquierdo) -->
         <ImageView
             android:id="@+id/flanker1Top"
-            android:layout_width="150dp"
-            android:layout_height="90dp"
-            android:layout_margin="4dp"
+            android:layout_width="120dp"
+            android:layout_height="60dp"
+            android:layout_margin="2dp"
             android:visibility="gone" />
 
         <!-- Flanker 2 -->
         <ImageView
             android:id="@+id/flanker2Top"
-            android:layout_width="150dp"
-            android:layout_height="90dp"
-            android:layout_margin="4dp"
+            android:layout_width="120dp"
+            android:layout_height="60dp"
+            android:layout_margin="2dp"
             android:visibility="gone" />
 
         <!-- Target (Pez central) -->
         <ImageView
             android:id="@+id/targetFishTop"
-            android:layout_width="150dp"
-            android:layout_height="90dp"
-            android:layout_margin="4dp"
+            android:layout_width="120dp"
+            android:layout_height="60dp"
+            android:layout_margin="2dp"
             android:scaleType="fitCenter"
             android:visibility="gone" />
 
         <!-- Flanker 3 -->
         <ImageView
             android:id="@+id/flanker3Top"
-            android:layout_width="150dp"
-            android:layout_height="90dp"
-            android:layout_margin="4dp"
+            android:layout_width="120dp"
+            android:layout_height="60dp"
+            android:layout_margin="2dp"
             android:visibility="gone" />
 
         <!-- Flanker 4 (extremo derecho) -->
         <ImageView
             android:id="@+id/flanker4Top"
-            android:layout_width="150dp"
-            android:layout_height="90dp"
-            android:layout_margin="4dp"
+            android:layout_width="120dp"
+            android:layout_height="60dp"
+            android:layout_margin="2dp"
             android:visibility="gone" />
 
     </LinearLayout>
@@ -146,42 +146,42 @@
         <!-- Flanker 1 (extremo izquierdo) -->
         <ImageView
             android:id="@+id/flanker1Bottom"
-            android:layout_width="150dp"
-            android:layout_height="90dp"
-            android:layout_margin="4dp"
+            android:layout_width="120dp"
+            android:layout_height="60dp"
+            android:layout_margin="2dp"
             android:visibility="gone" />
 
         <!-- Flanker 2 -->
         <ImageView
             android:id="@+id/flanker2Bottom"
-            android:layout_width="150dp"
-            android:layout_height="90dp"
-            android:layout_margin="4dp"
+            android:layout_width="120dp"
+            android:layout_height="60dp"
+            android:layout_margin="2dp"
             android:visibility="gone" />
 
         <!-- Target (Pez central) -->
         <ImageView
             android:id="@+id/targetFishBottom"
-            android:layout_width="150dp"
-            android:layout_height="90dp"
-            android:layout_margin="4dp"
+            android:layout_width="120dp"
+            android:layout_height="60dp"
+            android:layout_margin="2dp"
             android:scaleType="fitCenter"
             android:visibility="gone" />
 
         <!-- Flanker 3 -->
         <ImageView
             android:id="@+id/flanker3Bottom"
-            android:layout_width="150dp"
-            android:layout_height="90dp"
-            android:layout_margin="4dp"
+            android:layout_width="120dp"
+            android:layout_height="60dp"
+            android:layout_margin="2dp"
             android:visibility="gone" />
 
         <!-- Flanker 4 (extremo derecho) -->
         <ImageView
             android:id="@+id/flanker4Bottom"
-            android:layout_width="150dp"
-            android:layout_height="90dp"
-            android:layout_margin="4dp"
+            android:layout_width="120dp"
+            android:layout_height="60dp"
+            android:layout_margin="2dp"
             android:visibility="gone" />
 
     </LinearLayout>
