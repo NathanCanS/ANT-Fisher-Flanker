@@ -583,8 +583,8 @@ class TaskActivity : AppCompatActivity() {
 
             correctPlayer?.setVolume(0.8f, 0.8f)
             incorrectPlayer?.setVolume(0.8f, 0.8f)
-            instructionsPlayer?.setVolume(0.9f, 0.9f)
-            practicaPlayer?.setVolume(0.9f, 0.9f)
+            instructionsPlayer?.setVolume(1.0f, 1.0f)
+            practicaPlayer?.setVolume(1.0f, 1.0f)
             readyPlayer?.setVolume(0.9f, 0.9f)
         } catch (e: Exception) {
             e.printStackTrace()
@@ -671,22 +671,15 @@ class TaskActivity : AppCompatActivity() {
             continueContainer.visibility = View.GONE
             blockText.visibility = View.GONE
 
-            // Show all fish in bottom container with same direction (congruent example)
-            // Using right-facing fish as example
-            flanker1Bottom.visibility = View.VISIBLE
-            flanker1Bottom.setImageResource(R.drawable.ic_fish_right)
-
-            flanker2Bottom.visibility = View.VISIBLE
-            flanker2Bottom.setImageResource(R.drawable.ic_fish_right)
+            // Initially show only the target fish (center fish) - hide all flankers
+            flanker1Bottom.visibility = View.GONE
+            flanker2Bottom.visibility = View.GONE
 
             targetFishBottom.visibility = View.VISIBLE
             targetFishBottom.setImageResource(R.drawable.ic_fish_right)
 
-            flanker3Bottom.visibility = View.VISIBLE
-            flanker3Bottom.setImageResource(R.drawable.ic_fish_right)
-
-            flanker4Bottom.visibility = View.VISIBLE
-            flanker4Bottom.setImageResource(R.drawable.ic_fish_right)
+            flanker3Bottom.visibility = View.GONE
+            flanker4Bottom.visibility = View.GONE
 
             // Show buttons for demonstration (but don't record responses)
             resetButtons()
@@ -700,6 +693,24 @@ class TaskActivity : AppCompatActivity() {
                 // Visual feedback only - no data recording
                 playInstructionButtonSound(true) // Correct for this example
             }
+
+            // After 16 seconds, show the flanker fish
+            handler.postDelayed({
+                if (!isPaused && currentScreen == "instructions") {
+                    // Show all flanker fish with same direction as target
+                    flanker1Bottom.visibility = View.VISIBLE
+                    flanker1Bottom.setImageResource(R.drawable.ic_fish_right)
+
+                    flanker2Bottom.visibility = View.VISIBLE
+                    flanker2Bottom.setImageResource(R.drawable.ic_fish_right)
+
+                    flanker3Bottom.visibility = View.VISIBLE
+                    flanker3Bottom.setImageResource(R.drawable.ic_fish_right)
+
+                    flanker4Bottom.visibility = View.VISIBLE
+                    flanker4Bottom.setImageResource(R.drawable.ic_fish_right)
+                }
+            }, 17500) // 16 seconds
 
             // Play instructions audio
             try {
@@ -1292,6 +1303,25 @@ class TaskActivity : AppCompatActivity() {
 
     // Method to load and play animated GIFs
     private fun loadAnimatedFishGif(imageView: ImageView, gifResource: Int) {
+        // Store original margin values
+        val layoutParams = imageView.layoutParams as? LinearLayout.LayoutParams
+        val originalLeftMargin = layoutParams?.leftMargin ?: 0
+        val originalTopMargin = layoutParams?.topMargin ?: 0
+        val originalRightMargin = layoutParams?.rightMargin ?: 0
+        val originalBottomMargin = layoutParams?.bottomMargin ?: 0
+
+        // Increase all margins to accommodate 3x scaling (adjust value as needed)
+        val expandedMarginHorizontal = originalLeftMargin + 8 // Add extra space horizontally
+        val expandedMarginVertical = originalTopMargin + 28     // Add extra space vertically
+
+        layoutParams?.setMargins(
+            expandedMarginHorizontal,
+            expandedMarginVertical,
+            expandedMarginHorizontal,
+            expandedMarginVertical
+        )
+        imageView.layoutParams = layoutParams
+
         Glide.with(this)
             .asGif()
             .load(gifResource)
@@ -1301,16 +1331,13 @@ class TaskActivity : AppCompatActivity() {
                 override fun setResource(resource: GifDrawable?) {
                     imageView.setImageDrawable(resource)
                     // Scale up the image 3x times (always from normal 1.0 scale)
-                    imageView.scaleX = 1.3f
-                    imageView.scaleY = 1.3f
-                    // Set higher z-order to ensure the scaled fish appears above other elements
-                    imageView.elevation = 10f
+                    imageView.scaleX = 2f
+                    imageView.scaleY = 2f
                     // Start the animation
                     resource?.start()
                 }
             })
     }
-
     // Method to stop animation and return to normal fish
     private fun resetFishToNormal(imageView: ImageView, direction: String) {
         // Stop any ongoing Glide loading
@@ -1320,8 +1347,11 @@ class TaskActivity : AppCompatActivity() {
         imageView.scaleX = 1f
         imageView.scaleY = 1f
 
-        // Reset elevation to normal
-        imageView.elevation = 0f
+        // Reset margins to original values (4dp as defined in XML)
+        val layoutParams = imageView.layoutParams as? LinearLayout.LayoutParams
+        val originalMarginInPx = (4 * resources.displayMetrics.density).toInt() // Convert 4dp to pixels
+        layoutParams?.setMargins(originalMarginInPx, originalMarginInPx, originalMarginInPx, originalMarginInPx)
+        imageView.layoutParams = layoutParams
 
         // Set back to normal fish image
         when (direction) {
@@ -1329,6 +1359,7 @@ class TaskActivity : AppCompatActivity() {
             "right" -> imageView.setImageResource(R.drawable.ic_fish_right)
         }
     }
+
 
 
     private fun showPostTaskFixationScreen() {
