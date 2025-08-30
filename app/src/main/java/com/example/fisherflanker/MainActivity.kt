@@ -20,8 +20,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var participanteEditText: EditText
     private lateinit var gradoEditText: EditText
     private lateinit var grupoSpinner: Spinner
-    private lateinit var subjectNumberEditText: EditText
-    private lateinit var testNumberEditText: EditText
 
     // Variables para los nuevos botones
     private lateinit var block1Button: Button
@@ -46,8 +44,6 @@ class MainActivity : AppCompatActivity() {
         participanteEditText = findViewById(R.id.participanteEditText)
         gradoEditText = findViewById(R.id.gradoEditText)
         grupoSpinner = findViewById(R.id.grupoSpinner)
-        subjectNumberEditText = findViewById(R.id.subjectNumberEditText)
-        testNumberEditText = findViewById(R.id.testNumberEditText)
 
         // Inicializar los nuevos botones
         block1Button = findViewById(R.id.block1Button)
@@ -92,8 +88,7 @@ class MainActivity : AppCompatActivity() {
         val participante = participanteEditText.text.toString().trim()
         val grado = gradoEditText.text.toString().trim()
         val grupo = grupoSpinner.selectedItem.toString()
-        val subjectNumber = subjectNumberEditText.text.toString().trim()
-        val testNumber = testNumberEditText.text.toString().trim()
+
 
         // Validate required fields
         if (aplicador.isEmpty()) {
@@ -121,16 +116,6 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        if (subjectNumber.isEmpty()) {
-            Toast.makeText(this, "Por favor ingrese el número de sujeto", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        if (testNumber.isEmpty()) {
-            Toast.makeText(this, "Por favor ingrese el número de prueba", Toast.LENGTH_SHORT).show()
-            return
-        }
-
         // Clear previous results before starting new test
         TaskDataManager.clearResults(this)
 
@@ -141,8 +126,6 @@ class MainActivity : AppCompatActivity() {
         intent.putExtra("PARTICIPANTE", participante)
         intent.putExtra("GRADO", grado)
         intent.putExtra("GRUPO", grupo)
-        intent.putExtra("SUBJECT_NUMBER", subjectNumber)
-        intent.putExtra("TEST_NUMBER", testNumber)
         intent.putExtra("STARTING_PHASE", startingPhase) // Pasar la fase inicial
         startActivity(intent)
     }

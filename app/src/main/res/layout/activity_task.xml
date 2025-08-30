@@ -12,7 +12,7 @@
         android:layout_height="40dp"
         android:layout_alignParentTop="true"
         android:layout_alignParentStart="true"
-        android:layout_margin="8dp"
+        android:layout_margin="4dp"
         android:text="Pausa"
         android:textSize="12sp"
         android:textColor="#58FFFC"
@@ -27,7 +27,7 @@
         android:layout_height="40dp"
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
-        android:layout_margin="8dp"
+        android:layout_margin="4dp"
         android:text="Parar"
         android:textSize="12sp"
         android:textColor="#58FFFC"
@@ -83,7 +83,7 @@
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
         android:layout_above="@+id/fixationCross"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="15dp"
         android:orientation="horizontal"
         android:gravity="center"
         android:visibility="gone">
@@ -91,24 +91,24 @@
         <!-- Flanker 1 (extremo izquierdo) -->
         <ImageView
             android:id="@+id/flanker1Top"
-            android:layout_width="120dp"
-            android:layout_height="60dp"
-            android:layout_margin="2dp"
+            android:layout_width="110dp"
+            android:layout_height="50dp"
+            android:layout_margin="1dp"
             android:visibility="gone" />
 
         <!-- Flanker 2 -->
         <ImageView
             android:id="@+id/flanker2Top"
-            android:layout_width="120dp"
-            android:layout_height="60dp"
-            android:layout_margin="2dp"
+            android:layout_width="110dp"
+            android:layout_height="50dp"
+            android:layout_margin="1dp"
             android:visibility="gone" />
 
         <!-- Target (Pez central) -->
         <ImageView
             android:id="@+id/targetFishTop"
-            android:layout_width="120dp"
-            android:layout_height="60dp"
+            android:layout_width="110dp"
+            android:layout_height="50dp"
             android:layout_margin="2dp"
             android:scaleType="fitCenter"
             android:visibility="gone" />
@@ -116,17 +116,17 @@
         <!-- Flanker 3 -->
         <ImageView
             android:id="@+id/flanker3Top"
-            android:layout_width="120dp"
-            android:layout_height="60dp"
-            android:layout_margin="2dp"
+            android:layout_width="110dp"
+            android:layout_height="50dp"
+            android:layout_margin="1dp"
             android:visibility="gone" />
 
         <!-- Flanker 4 (extremo derecho) -->
         <ImageView
             android:id="@+id/flanker4Top"
-            android:layout_width="120dp"
-            android:layout_height="60dp"
-            android:layout_margin="2dp"
+            android:layout_width="110dp"
+            android:layout_height="50dp"
+            android:layout_margin="1dp"
             android:visibility="gone" />
 
     </LinearLayout>
@@ -138,7 +138,7 @@
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
         android:layout_below="@+id/fixationCross"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="15dp"
         android:orientation="horizontal"
         android:gravity="center"
         android:visibility="gone">
@@ -146,42 +146,42 @@
         <!-- Flanker 1 (extremo izquierdo) -->
         <ImageView
             android:id="@+id/flanker1Bottom"
-            android:layout_width="120dp"
-            android:layout_height="60dp"
-            android:layout_margin="2dp"
+            android:layout_width="110dp"
+            android:layout_height="50dp"
+            android:layout_margin="1dp"
             android:visibility="gone" />
 
         <!-- Flanker 2 -->
         <ImageView
             android:id="@+id/flanker2Bottom"
-            android:layout_width="120dp"
-            android:layout_height="60dp"
-            android:layout_margin="2dp"
+            android:layout_width="110dp"
+            android:layout_height="50dp"
+            android:layout_margin="1dp"
             android:visibility="gone" />
 
         <!-- Target (Pez central) -->
         <ImageView
             android:id="@+id/targetFishBottom"
-            android:layout_width="120dp"
-            android:layout_height="60dp"
-            android:layout_margin="2dp"
+            android:layout_width="110dp"
+            android:layout_height="50dp"
+            android:layout_margin="1dp"
             android:scaleType="fitCenter"
             android:visibility="gone" />
 
         <!-- Flanker 3 -->
         <ImageView
             android:id="@+id/flanker3Bottom"
-            android:layout_width="120dp"
-            android:layout_height="60dp"
-            android:layout_margin="2dp"
+            android:layout_width="110dp"
+            android:layout_height="50dp"
+            android:layout_margin="1dp"
             android:visibility="gone" />
 
         <!-- Flanker 4 (extremo derecho) -->
         <ImageView
             android:id="@+id/flanker4Bottom"
-            android:layout_width="120dp"
-            android:layout_height="60dp"
-            android:layout_margin="2dp"
+            android:layout_width="110dp"
+            android:layout_height="50dp"
+            android:layout_margin="1dp"
             android:visibility="gone" />
 
     </LinearLayout>

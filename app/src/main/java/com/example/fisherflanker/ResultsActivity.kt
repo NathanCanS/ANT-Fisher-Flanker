@@ -128,9 +128,7 @@ class ResultsActivity : AppCompatActivity() {
         try {
             val timestamp =
                 SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.getDefault()).format(Date())
-            val subjectNum = TaskDataManager.getSubjectNumber(this)
-            val testNum = TaskDataManager.getTestNumber(this)
-            val fileName = "FisherFlanker_Sujeto_${subjectNum}_Prueba_${testNum}_$timestamp.csv"
+            val fileName = "FisherFlanker_$timestamp.csv"
 
             val file = File(getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS), fileName)
 
@@ -163,7 +161,7 @@ class ResultsActivity : AppCompatActivity() {
                 putExtra(Intent.EXTRA_SUBJECT, "Resultados FisherFlanker - $participante")
                 putExtra(
                     Intent.EXTRA_TEXT,
-                    "Resultados de $participante aplicados por $aplicador - Sujeto $subjectNum, Prueba $testNum"
+                    "Resultados de $participante aplicados por $aplicador"
                 )
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
