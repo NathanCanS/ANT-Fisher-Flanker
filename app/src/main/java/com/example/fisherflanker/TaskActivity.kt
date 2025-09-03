@@ -53,7 +53,7 @@ class TaskActivity : AppCompatActivity() {
     private lateinit var continueContainer: LinearLayout
     private lateinit var continueText: TextView
     private lateinit var continueConfirmButton: Button
-    private lateinit var stopTestButton: Button
+
     private lateinit var readyContainer: LinearLayout
     private lateinit var readyText: TextView
     private lateinit var continueButton: Button
@@ -476,7 +476,6 @@ class TaskActivity : AppCompatActivity() {
         continueContainer = findViewById(R.id.continueContainer)
         continueText = findViewById(R.id.continueText)
         continueConfirmButton = findViewById(R.id.continueConfirmButton)
-        stopTestButton = findViewById(R.id.stopTestButton)
 
         // Set button arrows
         leftButton.text = "←"
@@ -560,11 +559,6 @@ class TaskActivity : AppCompatActivity() {
             if (currentPhase < phases.size) {
                 showBlockTransition(phases[currentPhase].blockText)
             }
-        }
-
-        stopTestButton.setOnClickListener {
-            // Stop test and go to results
-            stopTest()
         }
     }
 
@@ -1461,7 +1455,6 @@ class TaskActivity : AppCompatActivity() {
         continueContainer.visibility = View.VISIBLE
         continueText.text = "¿Continuar?"
         continueConfirmButton.text = "Continuar"
-        stopTestButton.text = "Parar"
     }
 
     private fun showFinalScreen() {
